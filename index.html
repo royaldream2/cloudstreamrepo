@@ -184,6 +184,34 @@
     footer{border-top:1px solid var(--line);padding:38px 0 52px;color:var(--muted);margin-top:36px}
     .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     .small{font-size:14px}
+
+    .banner{
+      text-align:center;padding:20px 22px;border-radius:16px;margin:30px 0 8px;
+      background:linear-gradient(90deg,#0b5ed7,#0dcaf0);color:#fff;
+      font-family:"Poppins","Inter",system-ui,sans-serif;font-weight:800;font-size:clamp(19px,3vw,27px);
+      box-shadow:0 18px 44px rgba(13,202,240,.22);
+    }
+    .repo-card{
+      background:linear-gradient(180deg,rgba(13,202,240,.07),var(--card));
+      border:1px solid rgba(13,202,240,.28);border-radius:18px;padding:24px;margin-top:20px;
+    }
+    .repo-card h3{color:#54e0ff}
+    .repo-card h3::before{content:"» "}
+    .repo-row{
+      display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;margin-top:16px;overflow:hidden;
+      border:1px solid var(--line);border-radius:13px;font-size:15px;
+    }
+    .repo-row div{padding:13px 16px;background:rgba(255,255,255,.035)}
+    .repo-row .head{font-weight:800;color:#c9d4ff;background:rgba(109,124,255,.14)}
+    .tag{
+      display:inline-block;padding:7px 16px;border-radius:999px;font-weight:800;color:#04101f;
+      background:linear-gradient(135deg,var(--cyan),var(--green));
+    }
+    .plugins{margin-top:18px}
+    .plugins h4{margin:0 0 8px;color:#54e0ff;font-family:"Poppins","Inter",system-ui,sans-serif}
+    .plugins h4::before{content:"» "}
+    .plugins p{color:var(--muted);margin:0}
+    @media (max-width:620px){.repo-row{grid-template-columns:1fr}}
     @media (max-width:900px){
       .stats,.grid3{grid-template-columns:repeat(2,1fr)}
       .links{display:none}
@@ -475,6 +503,72 @@
       </div>
     </section>
 
+
+
+    <section id="repo-list">
+      <div class="wrap">
+        <div class="banner">CloudStream Repositories by Category (2026 Guide)</div>
+        <p class="sub" style="margin-top:18px">Notice: if repositories fail to load, your internet provider
+        (ISP) may be blocking direct GitHub raw links — try another network first. Below is the easy,
+        card-style overview of repository categories so you can quickly see which type fits your device
+        and language.</p>
+
+        <article class="repo-card">
+          <h3>General Providers Repository</h3>
+          <p style="color:var(--muted);margin:0">A centralized collection of extensions designed to enhance
+          streaming capabilities within the CloudStream application.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>General Providers</div><div><span class="tag">Beginners</span></div><div>Movies, TV, Live</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Video platforms, live streams, general movie and series providers.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Anime &amp; Asian Repository</h3>
+          <p style="color:var(--muted);margin:0">A curated collection for anime and Asian drama, with episode
+          updates and subtitle support.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Anime &amp; Asian</div><div><span class="tag">Anime Fans</span></div><div>Anime, K-Drama, C-Drama</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Anime providers, Asian drama, donghua and subtitle-focused extensions.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Mega / Multilingual Repository</h3>
+          <p style="color:var(--muted);margin:0">A comprehensive collection of diverse extensions and
+          streaming sources designed to expand the content library of the CloudStream application.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Mega / Multilingual</div><div><span class="tag">All-in-One</span></div><div>Multi-language</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Mixed global providers across movies, series, anime and live TV.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Hindi &amp; Regional Repository</h3>
+          <p style="color:var(--muted);margin:0">A dedicated collection optimized for Hindi and English
+          content, plus Tamil, Telugu, Bengali and other regional languages.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Hindi &amp; Regional</div><div><span class="tag">India / Pakistan</span></div><div>Hindi, Tamil, Telugu, Bengali</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Hindi movies and series, regional-language providers, dubbed content.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Arabic, Turkish &amp; European Repository</h3>
+          <p style="color:var(--muted);margin:0">Language-focused collections for Arabic, Turkish, French,
+          German, Italian and Ukrainian movies, series and live channels.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Language Collections</div><div><span class="tag">Regional Users</span></div><div>Movies, Series, Live TV</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Regional drama, dubbed movies, live channels and local-language providers.</p></div>
+        </article>
+      </div>
+    </section>
 
     <section id="languages">
       <div class="wrap">
