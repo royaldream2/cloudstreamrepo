@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudStream Repositories &amp; Extensions Guide (2026 Updated)</title>
+  <meta name="description" content="A fresh 2026 guide to how CloudStream repositories and extensions work, how to install the official app on Android, FireStick, Android TV and PC, add a trusted repository, update extensions, and fix common loading errors.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://royaldream2.github.io/cloudstreamrepo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CloudStream Repositories &amp; Extensions Guide (2026)">
+  <meta property="og:description" content="Install the official CloudStream app, understand repositories and extensions, keep everything updated, and fix empty-extension and loading problems.">
+  <meta property="og:url" content="https://royaldream2.github.io/cloudstreamrepo/">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236d7cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M30 68a16 16 0 1 1 4-31 20 20 0 0 1 38 6 13 13 0 0 1-4 25z' fill='white'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does CloudStream provide movies or TV shows by itself?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. CloudStream is an extension-based media player. By default it does not provide video sources; functionality is added through extensions that a user chooses to install."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add multiple repositories in CloudStream?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. CloudStream can hold multiple repositories at the same time, so different extension collections can be managed side by side."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I update CloudStream extensions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keep automatic plugin updates enabled in Settings, and also keep the CloudStream app itself up to date from the official GitHub releases page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is CloudStream empty or not loading anything?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The usual causes are an outdated app version, no repository or extension installed yet, a repository that no longer loads, a network or ISP block, or an extension that has stopped being maintained."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --bg:#070b18; --bg2:#0b1020; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.085);
+      --text:#eef2ff; --muted:#aab4d6; --line:rgba(255,255,255,.12);
+      --blue:#6d7cff; --cyan:#00d4ff; --violet:#9b5cff; --green:#2ee6a8; --amber:#ffc857;
+      --radius:22px; --shadow:0 24px 70px rgba(0,0,0,.42);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--text); background:
+        radial-gradient(900px 520px at 12% -8%, rgba(109,124,255,.34), transparent 62%),
+        radial-gradient(820px 500px at 92% 4%, rgba(0,212,255,.22), transparent 60%),
+        radial-gradient(700px 520px at 55% 105%, rgba(155,92,255,.20), transparent 62%),
+        linear-gradient(180deg,var(--bg),var(--bg2) 42%,#080d1d);
+      font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.65; overflow-x:hidden;
+    }
+    a{color:#8fd8ff;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+    header{
+      position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);
+      background:rgba(7,11,24,.72);border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.02em;color:var(--text)}
+    .brand:hover{text-decoration:none}
+    .logo{
+      width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px 28px rgba(0,212,255,.28);
+    }
+    .brand small{display:block;color:var(--muted);font-weight:650;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .links{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+    .links a{color:var(--muted);font-weight:700;font-size:14px}
+    .links a:hover{color:var(--text);text-decoration:none}
+    .hero{padding:84px 0 54px;text-align:center}
+    .pill{
+      display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);
+      border-radius:999px;background:var(--card);color:#c9d4ff;font-weight:750;font-size:13px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(46,230,168,.14)}
+    h1{
+      margin:24px auto 18px;max-width:940px;font-size:clamp(42px,7vw,78px);line-height:1.02;
+      letter-spacing:-.055em;font-weight:920;
+    }
+    .grad{background:linear-gradient(92deg,#fff 8%,#9db0ff 42%,#54e0ff 72%,#b18cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:830px;margin:0 auto;color:var(--muted);font-size:clamp(17px,2.2vw,21px)}
+    .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;
+      font-weight:850;border:1px solid transparent;transition:.2s ease;
+    }
+    .btn:hover{text-decoration:none;transform:translateY(-2px)}
+    .primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101f;box-shadow:0 16px 38px rgba(0,212,255,.25)}
+    .ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:52px 0 8px}
+    .stat,.card{
+      background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+      border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .stat{padding:22px;text-align:left}
+    .stat strong{display:block;font-size:28px;letter-spacing:-.03em}
+    .stat span{color:var(--muted);font-size:14px;font-weight:650}
+    section{padding:58px 0}
+    .eyebrow{color:#7ddcff;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+    h2{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.04em;margin:10px 0 14px}
+    h3{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}
+    .sub{color:var(--muted);max-width:820px;font-size:17px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+    .card{padding:26px}
+    .icon{
+      width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;
+      background:rgba(109,124,255,.16);border:1px solid rgba(141,216,255,.22);
+    }
+    .card p,.card li{color:var(--muted)}
+    .card p{margin:0}
+    ul{margin:12px 0 0;padding-left:20px}
+    li+li{margin-top:7px}
+    .notice{
+      display:flex;gap:16px;padding:22px;border-radius:var(--radius);margin-top:26px;
+      background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.28);color:#ffe2a1;
+    }
+    .notice strong{color:#fff2cf}
+    .steps{counter-reset:step;display:grid;gap:16px;margin-top:30px}
+    .step{
+      display:grid;grid-template-columns:58px 1fr;gap:18px;padding:24px;border-radius:var(--radius);
+      background:var(--card);border:1px solid var(--line);
+    }
+    .step::before{
+      counter-increment:step;content:counter(step);width:52px;height:52px;border-radius:50%;
+      display:grid;place-items:center;font-weight:920;font-size:20px;color:#04101f;
+      background:linear-gradient(135deg,var(--cyan),var(--green));
+    }
+    .step p{margin:0;color:var(--muted)}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 18px}
+    .tab{
+      border:1px solid var(--line);background:var(--card);color:var(--muted);padding:11px 18px;
+      border-radius:999px;font:inherit;font-weight:800;cursor:pointer;
+    }
+    .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101f;border-color:transparent}
+    .panel{display:none}
+    .panel.active{display:block}
+    .checklist{display:grid;gap:12px;margin-top:24px}
+    label.check{
+      display:flex;gap:14px;align-items:flex-start;padding:17px 19px;border-radius:17px;cursor:pointer;
+      background:var(--card);border:1px solid var(--line);color:var(--muted);
+    }
+    label.check input{width:20px;height:20px;margin-top:3px;accent-color:#00d4ff}
+    label.check strong{color:var(--text)}
+    .progress{height:10px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;margin-top:18px}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));transition:width .35s ease}
+    .faq{display:grid;gap:14px;margin-top:30px}
+    details{
+      background:var(--card);border:1px solid var(--line);border-radius:19px;padding:20px 22px;
+    }
+    summary{cursor:pointer;font-weight:850;font-size:17px}
+    details p{color:var(--muted);margin:12px 0 0}
+    .author{display:flex;gap:20px;align-items:center}
+    .avatar{
+      flex:0 0 auto;width:72px;height:72px;border-radius:24px;display:grid;place-items:center;
+      font-size:28px;font-weight:920;color:#04101f;background:linear-gradient(135deg,#b18cff,var(--cyan));
+    }
+    footer{border-top:1px solid var(--line);padding:38px 0 52px;color:var(--muted);margin-top:36px}
+    .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .small{font-size:14px}
+    @media (max-width:900px){
+      .stats,.grid3{grid-template-columns:repeat(2,1fr)}
+      .links{display:none}
+    }
+    @media (max-width:620px){
+      .hero{padding-top:54px}
+      .stats,.grid3,.grid2{grid-template-columns:1fr}
+      .step{grid-template-columns:46px 1fr;padding:20px}
+      .step::before{width:44px;height:44px}
+      .author{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="CloudStream Repo home">
+        <span class="logo" aria-hidden="true">☁</span>
+        <span>CloudStream Repo<small>2026 Updated Guide</small></span>
+      </a>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#repositories">Repositories</a>
+        <a href="#setup">Setup</a>
+        <a href="#updates">Updates</a>
+        <a href="#troubleshooting">Fixes</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <span class="pill"><span class="dot"></span> Fresh guide · Updated for 2026</span>
+      <h1>CloudStream <span class="grad">Repositories &amp; Extensions</span>, explained simply.</h1>
+      <p class="lead">
+        If CloudStream opens empty, extensions do not load, or sources keep failing, the problem is usually
+        setup — not the app itself. This guide shows how repositories and extensions work, how to install
+        the official app safely, and how to keep everything working.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/recloudstream/cloudstream/releases/" target="_blank" rel="noopener">Get CloudStream from official GitHub ↗</a>
+        <a class="btn ghost" href="#setup">Read the setup guide ↓</a>
+      </div>
+
+      <div class="stats" aria-label="Guide highlights">
+        <div class="stat"><strong>4</strong><span>Device guides: Android, FireStick, Android TV &amp; PC</span></div>
+        <div class="stat"><strong>2</strong><span>Setup methods: manual add &amp; direct install</span></div>
+        <div class="stat"><strong>2026</strong><span>Fresh content, design and troubleshooting</span></div>
+        <div class="stat"><strong>0</strong><span>Hosted videos — CloudStream is a player, not a library</span></div>
+      </div>
+    </div>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="eyebrow">Start here</div>
+        <h2>Install CloudStream on your device</h2>
+        <p class="sub">
+          Always start with the latest official release. An outdated app version is one of the most common
+          reasons newer repositories and extensions refuse to load.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Choose your device">
+          <button class="tab" role="tab" aria-selected="true" data-panel="android">Android</button>
+          <button class="tab" role="tab" aria-selected="false" data-panel="firestick">FireStick</button>
+          <button class="tab" role="tab" aria-selected="false" data-panel="tv">Android TV</button>
+          <button class="tab" role="tab" aria-selected="false" data-panel="pc">PC</button>
+        </div>
+
+        <article class="card panel active" id="panel-android">
+          <h3>Install on Android phone or tablet</h3>
+          <ul>
+            <li>Download the latest stable APK from the official CloudStream GitHub releases page.</li>
+            <li>Open the downloaded file and allow installation from your browser or file manager if Android asks.</li>
+            <li>Launch CloudStream and complete the first-run setup.</li>
+            <li>Then add a trusted repository from <strong>Settings → Extensions → Add repository</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card panel" id="panel-firestick">
+          <h3>Install on FireStick / Fire TV</h3>
+          <ul>
+            <li>Enable apps from unknown sources for the downloader app you trust, in Fire TV settings.</li>
+            <li>Download the official CloudStream APK from the project’s GitHub releases page.</li>
+            <li>Install it, open CloudStream, and use the remote-friendly TV interface.</li>
+            <li>Add repositories and extensions from the Extensions settings screen.</li>
+          </ul>
+        </article>
+
+        <article class="card panel" id="panel-tv">
+          <h3>Install on Android TV</h3>
+          <ul>
+            <li>Download the official APK on the TV or transfer it from your phone or computer.</li>
+            <li>Allow installation from the file manager you use, then install the APK.</li>
+            <li>Open CloudStream and sign in to any tracking account you personally use, if you want sync.</li>
+            <li>Install only extensions you trust and have the right to use.</li>
+          </ul>
+        </article>
+
+        <article class="card panel" id="panel-pc">
+          <h3>Use CloudStream on PC</h3>
+          <ul>
+            <li>CloudStream is an Android app, so on Windows, macOS or Linux it runs inside an Android emulator.</li>
+            <li>Install a reputable emulator, then install the official CloudStream APK inside it.</li>
+            <li>Give the emulator enough RAM and storage so extensions and playback stay smooth.</li>
+            <li>Keep both the emulator and CloudStream updated.</li>
+          </ul>
+        </article>
+
+        <div class="notice">
+          <span aria-hidden="true">⚠️</span>
+          <p style="margin:0"><strong>Safety first:</strong> only download the app from the official project page.
+          Random “mod APK” sites are a common source of malware, fake versions and broken updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="repositories">
+      <div class="wrap">
+        <div class="eyebrow">The basics</div>
+        <h2>What are CloudStream repositories &amp; extensions?</h2>
+        <p class="sub">
+          CloudStream does not store or host movies, TV shows or anime. It is an extension-based media player:
+          repositories are collections, and extensions are the individual add-ons that connect the app to a source.
+        </p>
+
+        <div class="grid3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🗂️</div>
+            <h3>Repository = the library</h3>
+            <p>A repository is a collection of extensions kept in one place. Add it once, then choose which
+            extensions from it you actually want to install.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Extension = the engine</h3>
+            <p>An extension is the add-on that does the work inside the app. Without any extension installed,
+            CloudStream has nothing to show and looks empty.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔄</div>
+            <h3>Updates keep it alive</h3>
+            <p>Sources change often. Maintained repositories update their extensions so links keep working;
+            abandoned ones slowly stop loading.</p>
+          </article>
+        </div>
+
+        <div class="grid2">
+          <article class="card">
+            <h3>Choose repositories by need</h3>
+            <p>Repositories are usually organised by language, region or content type — for example general
+            movies and series, anime, Asian drama, live TV, or a specific language such as Hindi, Arabic,
+            Turkish, French, German, Italian, Ukrainian or Vietnamese.</p>
+            <ul>
+              <li>Install two or three well-maintained collections instead of everything you find.</li>
+              <li>Prefer collections that are updated frequently and clearly documented.</li>
+              <li>Remove extensions you never use — a shorter list is faster and easier to manage.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Before you add anything</h3>
+            <ul>
+              <li>Only add repositories from sources you trust and can verify.</li>
+              <li>Only use extensions for content you have the legal right to access.</li>
+              <li>Check what permissions and accounts an extension asks for.</li>
+              <li>If a repository stops being maintained, remove it rather than forcing old links.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="wrap">
+        <div class="eyebrow">Step by step</div>
+        <h2>How to add a repository</h2>
+        <p class="sub">The manual method works on Android phones, tablets, FireStick, Android TV and emulators,
+        and it gives you full control over what gets installed.</p>
+
+        <div class="steps">
+          <div class="step"><div><h3>Update the app first</h3><p>Install the latest stable CloudStream release so new repositories and extensions are compatible.</p></div></div>
+          <div class="step"><div><h3>Open Extensions settings</h3><p>Launch CloudStream, tap the gear icon for <strong>Settings</strong>, then open <strong>Extensions</strong>.</p></div></div>
+          <div class="step"><div><h3>Tap “Add repository”</h3><p>Paste the repository JSON URL or type its shortcode, exactly as provided by the repository maintainer.</p></div></div>
+          <div class="step"><div><h3>Install the extensions you want</h3><p>Once the repository loads, open it and install individual plugins instead of installing everything blindly.</p></div></div>
+          <div class="step"><div><h3>Select a source on Home</h3><p>Go back to Home, tap the source selector, choose an installed extension, and start browsing.</p></div></div>
+        </div>
+
+        <div class="grid2">
+          <article class="card">
+            <h3>Method 2: Direct install</h3>
+            <p>Some maintainers provide a direct-install link. With CloudStream already installed, opening that
+            link can hand the repository straight to the app. Then tap <strong>Open Repository</strong>, install
+            the extensions you want, and select one from Home. It is faster, but only use direct links from
+            maintainers you trust.</p>
+          </article>
+          <article class="card">
+            <h3>Quick setup checklist</h3>
+            <div class="checklist" id="checklist">
+              <label class="check"><input type="checkbox"><span><strong>Latest app version</strong> installed from official GitHub</span></label>
+              <label class="check"><input type="checkbox"><span><strong>Repository added</strong> in Settings → Extensions</span></label>
+              <label class="check"><input type="checkbox"><span><strong>Extensions installed</strong> — not just the repository</span></label>
+              <label class="check"><input type="checkbox"><span><strong>Source selected</strong> on the Home screen</span></label>
+              <label class="check"><input type="checkbox"><span><strong>Auto-updates on</strong> for plugins</span></label>
+            </div>
+            <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+            <p class="small" id="progressText" style="margin-top:10px">0 of 5 done</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="wrap">
+        <div class="eyebrow">Stay working</div>
+        <h2>How to update repositories &amp; extensions</h2>
+        <p class="sub">Most “it suddenly stopped working” problems are update problems. Keeping three things
+        current fixes the majority of them.</p>
+
+        <div class="grid3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">📱</div>
+            <h3>1. Update CloudStream</h3>
+            <p>Check the official GitHub releases page regularly. New app versions fix playback, subtitle and
+            extension-compatibility issues.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">⚙️</div>
+            <h3>2. Enable auto plugin updates</h3>
+            <p>Go to <strong>Settings → Updates and Backup → Automatic Plugin Updates</strong> and keep it enabled
+            so repositories and extensions refresh in the background.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧹</div>
+            <h3>3. Clean out dead sources</h3>
+            <p>If an extension has not updated in a long time and every link fails, remove it and use a maintained
+            alternative instead.</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <span aria-hidden="true">🌐</span>
+          <p style="margin:0"><strong>Repository will not load?</strong> Some internet providers block direct
+          GitHub raw links. Check the URL for typos first, try another network, and only then consider whether
+          your ISP is blocking the connection.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <div class="wrap">
+        <div class="eyebrow">Fixes</div>
+        <h2>Repository not loading? Start here</h2>
+        <div class="grid3">
+          <article class="card">
+            <h3>App looks empty</h3>
+            <p>No extension is installed or selected yet. Add a repository, install at least one extension,
+            then select it from the Home source selector.</p>
+          </article>
+          <article class="card">
+            <h3>Extensions disappeared</h3>
+            <p>Update the app, restart it, and check Extensions settings. If a repository failed to refresh,
+            remove and re-add it using the maintainer’s current URL or shortcode.</p>
+          </article>
+          <article class="card">
+            <h3>Links fail to play</h3>
+            <p>Try another extension for the same title, check your connection speed, and make sure the
+            extension was updated recently. One broken source does not mean the app is broken.</p>
+          </article>
+          <article class="card">
+            <h3>Repository download error</h3>
+            <p>Re-check the exact URL or shortcode, confirm the app is current, and test on a different network
+            in case GitHub raw links are blocked locally.</p>
+          </article>
+          <article class="card">
+            <h3>Subtitles missing</h3>
+            <p>Open the player’s subtitle menu, check the subtitle language settings, and try another source —
+            subtitle availability depends on the extension and the title.</p>
+          </article>
+          <article class="card">
+            <h3>Buffering everywhere</h3>
+            <p>Lower the playback quality, prefer sources closer to your region, close background downloads,
+            and avoid installing dozens of heavy extensions you do not use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="eyebrow">Questions</div>
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Does CloudStream provide movies or TV shows by itself?</summary>
+            <p>No. CloudStream is an extension-based media player. By default it does not provide video sources;
+            functionality is added through extensions that a user chooses to install.</p>
+          </details>
+          <details>
+            <summary>Can I add multiple repositories in CloudStream?</summary>
+            <p>Yes. CloudStream can hold multiple repositories at the same time, so different extension
+            collections can be managed side by side without conflicts.</p>
+          </details>
+          <details>
+            <summary>How do I update CloudStream extensions?</summary>
+            <p>Keep automatic plugin updates enabled in Settings, and also keep the CloudStream app itself up to
+            date from the official GitHub releases page.</p>
+          </details>
+          <details>
+            <summary>Why is CloudStream empty or not loading anything?</summary>
+            <p>The usual causes are an outdated app version, no repository or extension installed yet, a
+            repository that no longer loads, a network or ISP block, or an extension that has stopped being
+            maintained.</p>
+          </details>
+          <details>
+            <summary>What makes a repository “good”?</summary>
+            <p>Frequent updates, a clear maintainer, working extensions, and honest documentation. A smaller,
+            maintained collection beats a huge abandoned one every time.</p>
+          </details>
+        </div>
+
+        <article class="card" style="margin-top:28px">
+          <div class="author">
+            <div class="avatar" aria-hidden="true">AM</div>
+            <div>
+              <h3>About the author</h3>
+              <p>Written by <strong style="color:var(--text)">Adam Marsh</strong>, Android app researcher &amp;
+              streaming tech writer. Reviewed by <strong style="color:var(--text)">Maaz Ahmad</strong> —
+              <a href="https://www.facebook.com/ranamaaz.ahmad.5" target="_blank" rel="noopener">contact Maaz on Facebook ↗</a>.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <strong style="color:var(--text)">CloudStream Repo</strong>
+        <p class="small" style="max-width:640px;margin:8px 0 0">
+          Independent informational guide. This site is not affiliated with the CloudStream project and does
+          not host, store or distribute any media. Only use extensions for content you have the legal right
+          to access, and follow the laws of your country.
+        </p>
+      </div>
+      <div class="small">
+        <p style="margin:0 0 8px"><a href="https://github.com/recloudstream/cloudstream" target="_blank" rel="noopener">Official CloudStream GitHub ↗</a></p>
+        <p style="margin:0">© 2026 CloudStream Repo Guide</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Device tabs
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    // Setup checklist progress
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const bar = document.getElementById('bar');
+    const progressText = document.getElementById('progressText');
+    function updateProgress() {
+      const done = [...boxes].filter(b => b.checked).length;
+      bar.style.width = (done / boxes.length * 100) + '%';
+      progressText.textContent = done === boxes.length
+        ? 'All done — your setup is complete 🎉'
+        : done + ' of ' + boxes.length + ' done';
+    }
+    boxes.forEach(b => b.addEventListener('change', updateProgress));
+    updateProgress();
+  </script>
+</body>
+</html>
