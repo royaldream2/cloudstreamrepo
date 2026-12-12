@@ -9,7 +9,6 @@ how to add a trusted repository, how updates work, and how to fix common loading
 ## What's inside
 
 - `index.html` — the complete website (design, content and small interactive bits in one file)
-- `.nojekyll` — tells GitHub Pages to serve the files as-is
 
 ## Enable GitHub Pages
 

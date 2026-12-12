@@ -12,6 +12,9 @@
   <meta property="og:description" content="Install the official CloudStream app, understand repositories and extensions, keep everything updated, and fix empty-extension and loading problems.">
   <meta property="og:url" content="https://royaldream2.github.io/cloudstreamrepo/">
   <meta name="theme-color" content="#0b1020">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236d7cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M30 68a16 16 0 1 1 4-31 20 20 0 0 1 38 6 13 13 0 0 1-4 25z' fill='white'/%3E%3C/svg%3E">
   <script type="application/ld+json">
   {
@@ -68,7 +71,7 @@
         radial-gradient(820px 500px at 92% 4%, rgba(0,212,255,.22), transparent 60%),
         radial-gradient(700px 520px at 55% 105%, rgba(155,92,255,.20), transparent 62%),
         linear-gradient(180deg,var(--bg),var(--bg2) 42%,#080d1d);
-      font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      font-family:"Inter",ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; font-size:17px;
       line-height:1.65; overflow-x:hidden;
     }
     a{color:#8fd8ff;text-decoration:none}
@@ -95,6 +98,7 @@
       border-radius:999px;background:var(--card);color:#c9d4ff;font-weight:750;font-size:13px;
     }
     .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(46,230,168,.14)}
+    h1,h2,h3,.brand{font-family:"Poppins","Inter",system-ui,sans-serif}
     h1{
       margin:24px auto 18px;max-width:940px;font-size:clamp(42px,7vw,78px);line-height:1.02;
       letter-spacing:-.055em;font-weight:920;
@@ -206,6 +210,7 @@
         <a href="#setup">Setup</a>
         <a href="#updates">Updates</a>
         <a href="#troubleshooting">Fixes</a>
+        <a href="#languages">Languages</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
@@ -216,9 +221,12 @@
       <span class="pill"><span class="dot"></span> Fresh guide · Updated for 2026</span>
       <h1>CloudStream <span class="grad">Repositories &amp; Extensions</span>, explained simply.</h1>
       <p class="lead">
-        If CloudStream opens empty, extensions do not load, or sources keep failing, the problem is usually
-        setup — not the app itself. This guide shows how repositories and extensions work, how to install
-        the official app safely, and how to keep everything working.
+        If your CloudStream app is not showing movies, extensions are empty, or streaming links are failing
+        to load, the real issue is usually missing or outdated repositories. CloudStream works through
+        repositories and extensions, not direct content hosting — without updated, working repositories the
+        app cannot fetch sources, which is why users in Pakistan, India, USA, UK and worldwide look for a
+        verified repository guide every year. Before installing new sources, make sure you are using the
+        latest CloudStream version so extensions load correctly on Android, PC emulator or FireStick.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/recloudstream/cloudstream/releases/" target="_blank" rel="noopener">Get CloudStream from official GitHub ↗</a>
@@ -462,6 +470,95 @@
             <h3>Buffering everywhere</h3>
             <p>Lower the playback quality, prefer sources closer to your region, close background downloads,
             and avoid installing dozens of heavy extensions you do not use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="languages">
+      <div class="wrap">
+        <div class="eyebrow">By language &amp; type</div>
+        <h2>Repositories by language and content type</h2>
+        <p class="sub">Repositories are the foundation of CloudStream's content library. Each one contains
+        multiple community-maintained extensions, organised so you can pick only what you need instead of
+        installing everything.</p>
+        <div class="grid3">
+          <article class="card"><div class="icon" aria-hidden="true">🌍</div><h3>English &amp; Multilingual</h3>
+          <p>General collections for movies, TV series and anime, plus multilingual collections that mix
+          several regions in one place. A good starting point for most users.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🕌</div><h3>Arabic</h3>
+          <p>Arabic-language collections for regional movies, TV dramas and live content, maintained for
+          Middle East audiences.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🇮🇳</div><h3>Hindi &amp; Indian languages</h3>
+          <p>Hindi and English collections, plus Tamil, Telugu, Bengali and other regional-language
+          extensions for Indian and Bangladeshi users.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🇹🇷</div><h3>Turkish</h3>
+          <p>Large Turkish collections covering diziler, movies, anime and live TV for Turkish-speaking users.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🇪🇺</div><h3>European languages</h3>
+          <p>French, German, Italian and Ukrainian collections, each focused on that language's movies,
+          series and live channels.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🌏</div><h3>Asian &amp; Vietnamese</h3>
+          <p>Indonesian, Vietnamese and wider Asian collections covering anime, Asian drama and regional
+          streaming sources.</p></article>
+        </div>
+        <div class="grid2">
+          <article class="card"><h3>By content type</h3>
+            <ul>
+              <li><strong style="color:var(--text)">Movies &amp; TV series</strong> — general providers with large catalogues</li>
+              <li><strong style="color:var(--text)">Anime</strong> — dedicated anime extensions with episode updates and subtitles</li>
+              <li><strong style="color:var(--text)">Asian content</strong> — K-drama, C-drama and regional drama sources</li>
+              <li><strong style="color:var(--text)">Indian languages</strong> — Hindi, Tamil, Telugu, Bengali and more</li>
+              <li><strong style="color:var(--text)">Live TV &amp; sports</strong> — IPTV-style and live channel extensions</li>
+              <li><strong style="color:var(--text)">Audiobooks &amp; manga</strong> — reading and listening extensions</li>
+            </ul>
+          </article>
+          <article class="card"><h3>What are extensions used for?</h3>
+            <p>Extensions are modular add-ons that link external sources directly into the CloudStream
+            interface and organise them cleanly inside the app. Popular categories users search for include
+            anime, movies, live TV and regional-language providers.</p>
+            <ul>
+              <li>Install extensions from at least two or three maintained repositories to maximise availability</li>
+              <li>Extensions are free to install and update automatically</li>
+              <li>Remove inactive or unmaintained repositories — they only cause loading errors</li>
+            </ul>
+          </article>
+        </div>
+        <div class="notice"><span aria-hidden="true">💡</span>
+          <p style="margin:0"><strong>Pro tip:</strong> if certain repositories do not work in your country,
+          the issue is usually regional server or ISP restrictions rather than the extension itself.
+          Switching networks or refreshing the repository link often fixes it instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="best">
+      <div class="wrap">
+        <div class="eyebrow">Choosing well</div>
+        <h2>What makes the best CloudStream repository?</h2>
+        <p class="sub">Finding the right repository can be confusing because some extensions stop working,
+        links fail, or libraries become outdated. The best collections share the same traits: they are
+        comprehensive, frequently updated, and maintained by an active community.</p>
+        <div class="grid3">
+          <article class="card"><h3>Fast, reliable sources</h3><p>Good extensions load quickly, offer stable HD links and keep their source lists current.</p></article>
+          <article class="card"><h3>Regular updates</h3><p>Maintained repositories fix broken links fast, so search results and playback stay working.</p></article>
+          <article class="card"><h3>Wide coverage</h3><p>Movies, TV shows, anime and regional content in one place means fewer repositories to manage.</p></article>
+        </div>
+        <div class="grid2">
+          <article class="card"><h3>Why the right repository matters</h3>
+            <ul>
+              <li>Access updated global streaming sources</li>
+              <li>Reduce buffering and playback errors</li>
+              <li>Unlock region-based content categories</li>
+              <li>Improve streaming stability on Android devices</li>
+              <li>Get faster search results inside CloudStream</li>
+            </ul>
+          </article>
+          <article class="card"><h3>Final conclusion</h3>
+            <p>Repositories deliver updated plugins, while extensions act as the actual providers that load
+            movies, shows, anime and other entertainment. Most buffering, missing-link and playback failures
+            happen when repositories are outdated or too few sources are installed. Keep repositories
+            updated, use reliable extensions, and CloudStream stays stable on any device.</p>
           </article>
         </div>
       </div>
