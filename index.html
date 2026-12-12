@@ -191,6 +191,11 @@
       font-family:"Poppins","Inter",system-ui,sans-serif;font-weight:800;font-size:clamp(19px,3vw,27px);
       box-shadow:0 18px 44px rgba(13,202,240,.22);
     }
+    .repo-search{
+      width:100%;margin:22px 0 4px;padding:16px 20px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-size:16px;outline:none;
+    }
+    .repo-search:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,212,255,.15)}
     .repo-card{
       background:linear-gradient(180deg,rgba(13,202,240,.07),var(--card));
       border:1px solid rgba(13,202,240,.28);border-radius:18px;padding:24px;margin-top:20px;
@@ -513,6 +518,7 @@
         card-style overview of repository categories so you can quickly see which type fits your device
         and language.</p>
 
+        <input class="repo-search" id="repoSearch" type="search" placeholder="🔎 Search repositories — try: anime, hindi, turkish, live tv..." aria-label="Search repository categories">
         <article class="repo-card">
           <h3>General Providers Repository</h3>
           <p style="color:var(--muted);margin:0">A centralized collection of extensions designed to enhance
@@ -566,6 +572,72 @@
             <div>Language Collections</div><div><span class="tag">Regional Users</span></div><div>Movies, Series, Live TV</div>
           </div>
           <div class="plugins"><h4>Popular Types</h4><p>Regional drama, dubbed movies, live channels and local-language providers.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>English Providers Repository</h3>
+          <p style="color:var(--muted);margin:0">A foundational collection tailored for English-language
+          media, with international movies, TV shows and anime series.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>English Providers</div><div><span class="tag">English Users</span></div><div>Movies, TV, Anime</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>English movies and series, anime, general streaming providers.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Multilingual Providers Repository</h3>
+          <p style="color:var(--muted);margin:0">A versatile collection for a global audience, housing
+          international extensions across multiple languages and regions.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Multilingual</div><div><span class="tag">Global Users</span></div><div>Multi-language</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>International movies, live TV, mixed-language providers.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Live TV &amp; Sports Repository</h3>
+          <p style="color:var(--muted);margin:0">Live channel and sports-focused extensions for users who
+          watch live TV, news and matches inside CloudStream.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Live TV &amp; Sports</div><div><span class="tag">Live Viewers</span></div><div>Live TV, Sports, News</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>IPTV-style channels, live sports, news and entertainment channels.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Audiobooks &amp; Manga Repository</h3>
+          <p style="color:var(--muted);margin:0">Reading and listening extensions — audiobooks, manga and
+          educational content inside the same app.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Audiobooks &amp; Manga</div><div><span class="tag">Readers</span></div><div>Audiobooks, Manga, Courses</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Audiobook libraries, manga readers, educational tutorials.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Vietnamese &amp; Indonesian Repository</h3>
+          <p style="color:var(--muted);margin:0">Regional collections for Vietnamese and Indonesian movies,
+          TV shows and anime with local subtitles.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Vietnamese &amp; Indonesian</div><div><span class="tag">SE Asia</span></div><div>Movies, Anime, Drama</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Local-language movies, anime with subtitles, regional drama.</p></div>
+        </article>
+
+        <article class="repo-card">
+          <h3>Archive: Inactive Repositories</h3>
+          <p style="color:var(--muted);margin:0">Some old collections are unmaintained or permanently deleted.
+          If a repository stops updating, remove it — keeping dead sources only causes loading errors.</p>
+          <div class="repo-row">
+            <div class="head">Category</div><div class="head">Best For</div><div class="head">Content</div>
+            <div>Inactive Archive</div><div><span class="tag">Avoid</span></div><div>Outdated / Deleted</div>
+          </div>
+          <div class="plugins"><h4>Popular Types</h4><p>Old English providers and deleted collections that no longer receive updates.</p></div>
         </article>
       </div>
     </section>
@@ -747,6 +819,17 @@
         : done + ' of ' + boxes.length + ' done';
     }
     boxes.forEach(b => b.addEventListener('change', updateProgress));
+
+    // Repository card search
+    const repoSearch = document.getElementById('repoSearch');
+    if (repoSearch) {
+      repoSearch.addEventListener('input', () => {
+        const q = repoSearch.value.trim().toLowerCase();
+        document.querySelectorAll('.repo-card').forEach(card => {
+          card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    }
     updateProgress();
   </script>
 </body>
